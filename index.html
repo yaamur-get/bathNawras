@@ -1,8 +1,9 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>مشروع بناء جامع أمهات المؤمنين</title>
 
   <link rel="stylesheet" href="style.css" />
@@ -10,7 +11,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* صندوقا التقارير والملفات ذات العلاقة */
+
+    /* =====================================
+       التقارير والملفات ذات العلاقة
+    ===================================== */
+
     .project-documents {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -84,154 +89,222 @@
       }
     }
 
-    /* بطاقة البث سيبدأ قريبًا */
-    .live-soon {
+
+    /* =====================================
+       نظام البث المباشر الجديد
+    ===================================== */
+
+    .yaamur-live-container {
       position: relative;
+      isolation: isolate;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #003824;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      font-family: "Cairo", sans-serif;
+    }
+
+    .yaamur-player-layer {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 16px;
-      overflow: hidden;
+    }
+
+    .yaamur-player-layer iframe,
+    #youtube-player {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .yaamur-player-layer[hidden],
+    .maintenance-screen[hidden] {
+      display: none !important;
+    }
+
+    /* شاشة الصيانة */
+
+    .maintenance-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 24px;
+      align-items: center;
       text-align: center;
-      color: #fff;
-      font-family: "Cairo", sans-serif;
+      box-sizing: border-box;
+      padding: 24px;
+      color: #ffffff;
+
       background:
         radial-gradient(
           circle at 1px 1px,
-          rgba(255, 255, 255, 0.12) 1px,
+          rgba(255, 255, 255, 0.09) 1px,
           transparent 0
-        ) 0 0 / 18px 18px,
+        ) 0 0 / 22px 22px,
+
         linear-gradient(
           135deg,
           #08704c 0%,
-          #0a5c40 50%,
+          #005438 50%,
           #003824 100%
         );
     }
 
-    .live-soon-logo {
-      height: 56px;
+    .maintenance-logo {
+      width: 180px;
+      max-width: 35%;
+      max-height: 75px;
+      object-fit: contain;
+      margin-bottom: 24px;
       filter: brightness(0) invert(1);
-      opacity: 0.95;
     }
 
-    .live-soon-badge {
+    .maintenance-icon {
+      width: 65px;
+      height: 65px;
+      padding: 15px;
+      box-sizing: content-box;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e6ca8d;
+      margin-bottom: 20px;
+    }
+
+    .maintenance-status {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 999px;
-      padding: 4px 16px;
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .live-soon-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #e6ca8d;
-      animation: liveSoonPulse 1.6s ease-in-out infinite;
-    }
-
-    .live-soon-title {
-      margin: 4px 0 0;
-      font-size: clamp(22px, 3.2vw, 40px);
-      font-weight: 700;
-    }
-
-    .live-soon-sub {
-      margin: 0;
-      color: #e6ca8d;
-      font-size: clamp(15px, 1.6vw, 20px);
-      font-weight: 700;
-    }
-
-    .live-soon-date {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .live-soon-box {
-      min-width: 130px;
-      background: #fff;
-      color: #003824;
-      border-radius: 14px;
-      padding: 10px 18px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
-    }
-
-    .live-soon-label {
-      font-size: 12px;
-      color: #6b7d72;
-    }
-
-    .live-soon-value {
-      font-size: clamp(17px, 1.8vw, 22px);
+      gap: 9px;
+      padding: 6px 18px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e6ca8d;
+      font-size: 14px;
       font-weight: 700;
-      color: #08704c;
     }
 
-    .live-soon-hijri {
-      font-size: 12px;
-      color: #6b7d72;
+    .maintenance-dot {
+      width: 9px;
+      height: 9px;
+      background: #e6ca8d;
+      border-radius: 50%;
+      animation: maintenance-pulse 2s infinite;
     }
 
-    .live-soon-note {
-      margin: 6px 0 0;
+    .maintenance-title {
+      color: #ffffff;
+      font-size: clamp(20px, 3vw, 38px);
+      font-weight: 700;
+      margin: 18px 0 8px;
+    }
+
+    .maintenance-description {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: clamp(13px, 1.6vw, 20px);
+      line-height: 1.9;
+      margin: 0;
+    }
+
+    .maintenance-footer {
+      color: #e6ca8d;
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.8);
+      margin-top: 25px;
     }
 
-    @keyframes liveSoonPulse {
+    .maintenance-retry {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 8px 22px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .maintenance-retry:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    @keyframes maintenance-pulse {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(230, 202, 141, 0.7);
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(230, 202, 141, 0.5);
       }
 
       50% {
-        box-shadow: 0 0 0 8px rgba(230, 202, 141, 0);
+        opacity: 0.5;
+        box-shadow: 0 0 0 7px rgba(230, 202, 141, 0);
       }
     }
 
-    @media (max-width: 767px) {
-      .black-screen:has(.live-soon) {
-        aspect-ratio: auto;
+    @media (max-width: 600px) {
+
+      .yaamur-live-container {
+        min-height: 350px;
       }
 
-      .live-soon {
-        aspect-ratio: auto;
-        padding: 22px 14px;
+      .maintenance-screen {
+        padding: 18px 12px;
       }
 
-      .live-soon-logo {
-        height: 40px;
+      .maintenance-logo {
+        width: 100px;
+        margin-bottom: 12px;
       }
 
-      .live-soon-box {
-        min-width: 0;
-        flex: 1 1 90px;
-        padding: 8px 10px;
+      .maintenance-icon {
+        width: 35px;
+        height: 35px;
+        padding: 8px;
+        margin-bottom: 10px;
+      }
+
+      .maintenance-status {
+        font-size: 12px;
+        padding: 4px 12px;
+      }
+
+      .maintenance-title {
+        margin-top: 10px;
+      }
+
+      .maintenance-footer {
+        margin-top: 12px;
+      }
+
+      .maintenance-retry {
+        margin-top: 10px;
+        padding: 5px 15px;
+        font-size: 12px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .maintenance-dot {
+        animation: none;
+      }
+    }
+
   </style>
+
 </head>
 
 <body>
 
   <div class="container">
 
-    <!-- Banner -->
+    <!-- =====================================
+         Banner
+    ====================================== -->
 
     <section class="banner">
 
@@ -287,6 +360,7 @@
         </div>
 
       </div>
+
 
       <!-- الشركاء -->
 
@@ -353,6 +427,7 @@
 
       </div>
 
+
       <!-- بيانات المشروع -->
 
       <div
@@ -362,6 +437,7 @@
 
         <div class="banner-stat">
           <div class="banner-number">5,911.23</div>
+
           <div class="banner-label">
             إجمالي مساحة المشروع م2
           </div>
@@ -369,6 +445,7 @@
 
         <div class="banner-stat">
           <div class="banner-number">700</div>
+
           <div class="banner-label">
             إجمالي عدد المصلين
           </div>
@@ -377,6 +454,7 @@
         <!--
         <div class="banner-stat">
           <div class="banner-number">4</div>
+
           <div class="banner-label">
             عدد المحلات الوقفية
           </div>
@@ -385,6 +463,7 @@
 
         <div class="banner-stat">
           <div class="banner-number">14 شهرًا</div>
+
           <div class="banner-label">
             مدة المشروع
           </div>
@@ -392,6 +471,7 @@
 
         <div class="banner-stat">
           <div class="banner-number">2026/11/15</div>
+
           <div class="banner-label">
             تاريخ بداية المشروع
           </div>
@@ -399,6 +479,7 @@
 
         <div class="banner-stat">
           <div class="banner-number">2028/1/15</div>
+
           <div class="banner-label">
             تاريخ النهاية التعاقدية المتوقعة
           </div>
@@ -406,6 +487,7 @@
 
         <div class="banner-stat">
           <div class="banner-number">1%</div>
+
           <div class="banner-label">
             نسبة الإنجاز الحالية
           </div>
@@ -415,7 +497,10 @@
 
     </section>
 
-    <!-- صور المشروع -->
+
+    <!-- =====================================
+         صور المشروع
+    ====================================== -->
 
     <section
       class="images images-carousel"
@@ -452,7 +537,10 @@
 
     </section>
 
-    <!-- البث المباشر -->
+
+    <!-- =====================================
+         البث المباشر الجديد
+    ====================================== -->
 
     <div class="media-section">
 
@@ -462,20 +550,112 @@
 
     </div>
 
-    <div class="black-screen">
 
-      <iframe
-        src="https://www.youtube.com/embed/Y1AoN2_72w4"
-        title="البث المباشر لمشروع بناء جامع أمهات المؤمنين"
-        frameborder="0"
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-        allowfullscreen
+    <div class="yaamur-live-container">
+
+      <!-- مشغل YouTube -->
+
+      <div
+        class="yaamur-player-layer"
+        id="live-player-layer"
       >
-      </iframe>
+
+        <div id="youtube-player"></div>
+
+      </div>
+
+
+      <!-- الشاشة البديلة -->
+
+      <div
+        id="live-maintenance"
+        class="maintenance-screen"
+        role="status"
+        aria-live="polite"
+      >
+
+        <img
+          src="images/logo-brand.svg"
+          alt="جمعية يعمر للعناية بالمساجد"
+          class="maintenance-logo"
+        />
+
+
+        <svg
+          class="maintenance-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+
+          <rect
+            x="3"
+            y="3"
+            width="18"
+            height="14"
+            rx="2"
+          />
+
+          <path d="M8 21h8M12 17v4" />
+
+          <path d="M9 7l6 6M15 7l-6 6" />
+
+        </svg>
+
+
+        <div class="maintenance-status">
+
+          <span class="maintenance-dot"></span>
+
+          <span id="live-status">
+            جاري التحقق من البث
+          </span>
+
+        </div>
+
+
+        <h2
+          class="maintenance-title"
+          id="live-title"
+        >
+          جاري تحميل البث المباشر
+        </h2>
+
+
+        <p
+          class="maintenance-description"
+          id="live-description"
+        >
+          يرجى الانتظار لحظات بينما يتم التحقق من توفر البث المباشر للمشروع.
+        </p>
+
+
+        <button
+          class="maintenance-retry"
+          id="live-retry"
+          type="button"
+          hidden
+        >
+          إعادة المحاولة
+        </button>
+
+
+        <div class="maintenance-footer">
+          جمعية يعمر للعناية بالمساجد
+        </div>
+
+      </div>
 
     </div>
 
-    <!-- نسبة الإنجاز والعداد -->
+
+    <!-- =====================================
+         نسبة الإنجاز والعداد
+    ====================================== -->
 
     <section class="progress-section">
 
@@ -516,6 +696,7 @@
 
       </div>
 
+
       <div class="progress-block stage-info">
 
         <h3 class="progress-title">
@@ -527,6 +708,7 @@
         </p>
 
       </div>
+
 
       <div class="progress-block countdown-wrapper">
 
@@ -545,7 +727,10 @@
             aria-label="الأيام"
           >
 
-            <div class="countdown-number" id="days">
+            <div
+              class="countdown-number"
+              id="days"
+            >
               0
             </div>
 
@@ -555,14 +740,19 @@
 
           </div>
 
+
           <span class="countdown-separator">:</span>
+
 
           <div
             class="countdown-item"
             aria-label="الساعات"
           >
 
-            <div class="countdown-number" id="hours">
+            <div
+              class="countdown-number"
+              id="hours"
+            >
               0
             </div>
 
@@ -572,14 +762,19 @@
 
           </div>
 
+
           <span class="countdown-separator">:</span>
+
 
           <div
             class="countdown-item"
             aria-label="الدقائق"
           >
 
-            <div class="countdown-number" id="minutes">
+            <div
+              class="countdown-number"
+              id="minutes"
+            >
               0
             </div>
 
@@ -589,14 +784,19 @@
 
           </div>
 
+
           <span class="countdown-separator">:</span>
+
 
           <div
             class="countdown-item"
             aria-label="الثواني"
           >
 
-            <div class="countdown-number" id="seconds">
+            <div
+              class="countdown-number"
+              id="seconds"
+            >
               0
             </div>
 
@@ -612,7 +812,10 @@
 
     </section>
 
-    <!-- البنود الرئيسية -->
+
+    <!-- =====================================
+         البنود الرئيسية
+    ====================================== -->
 
     <div>البنود الرئيسية</div>
 
@@ -676,7 +879,10 @@
 
     </div>
 
-    <!-- البنود الفرعية -->
+
+    <!-- =====================================
+         البنود الفرعية
+    ====================================== -->
 
     <div>البنود الفرعية</div>
 
@@ -740,12 +946,16 @@
 
     </div>
 
-    <!-- التقارير والملفات ذات العلاقة -->
+
+    <!-- =====================================
+         التقارير والملفات ذات العلاقة
+    ====================================== -->
 
     <section
       class="project-documents"
       aria-label="تقارير المشروع والملفات ذات العلاقة"
     >
+
 
       <!-- المربع الأول: تقارير التقدم -->
 
@@ -759,6 +969,7 @@
           التقارير الدورية التي تصدرها الجمعية
           لمتابعة تقدم أعمال المشروع.
         </p>
+
 
         <div
           class="project-documents-list"
@@ -788,6 +999,7 @@
 
       </div>
 
+
       <!-- المربع الثاني: ملفات ذات علاقة -->
 
       <div class="project-documents-card">
@@ -812,153 +1024,631 @@
           class="reports-grid"
           id="related-documents"
         >
-
           <p>جاري تحميل الملفات...</p>
-
         </div>
-
-        <script>
-
-          (function () {
-
-            const container =
-              document.getElementById("related-documents");
-
-            const documents = [
-
-              {
-                title: "قرار تخصيص أرض النورس بالدمام",
-                keyword: "قرار تخصيص أرض"
-              },
-
-              {
-                title: "رخصة البناء لجامع النورس بالدمام",
-                keyword: "رخصة البناء"
-              },
-
-              {
-                title: "خطاب موافقة الشؤون الإسلامية على المخطط",
-                keyword: "خطاب موافقة"
-              },
-
-              {
-                title: "خطاب الوزارة بالموافقة على تسمية الجامع (جامع أمهات المؤمنين)",
-                keyword: "474734092"
-              },
-
-              {
-                title: "المستكشف الجغرافي لأرض الجامع",
-                keyword: "المستكشف الجغرافي"
-              },
-
-              {
-                title: "القرار المساحي لأرض جامع النورس",
-                keyword: "القرار المساحي"
-              },
-
-              {
-                title: "صك أرض جامع النورس بالدمام",
-                keyword: "صك أرض"
-              },
-
-              {
-                title: "المخطط المعتمد من وزارة الشؤون الإسلامية",
-                keyword: "المخطط المعتمد"
-              }
-
-            ];
-
-            const apiUrl =
-              "https://api.github.com/repos/yaamur-get/bathNawras/contents/pdf";
-
-            fetch(apiUrl)
-
-              .then(response => {
-
-                if (!response.ok) {
-                  throw new Error("Could not load PDFs");
-                }
-
-                return response.json();
-
-              })
-
-              .then(files => {
-
-                container.innerHTML = "";
-
-                documents.forEach(doc => {
-
-                  const file = files.find(item =>
-
-                    item.type === "file" &&
-
-                    item.name
-                      .toLowerCase()
-                      .endsWith(".pdf") &&
-
-                    item.name
-                      .normalize("NFC")
-                      .includes(
-                        doc.keyword.normalize("NFC")
-                      )
-
-                  );
-
-                  if (!file) return;
-
-                  const link =
-                    document.createElement("a");
-
-                  link.className = "report-card";
-                  link.href = file.download_url;
-                  link.target = "_blank";
-                  link.rel = "noopener noreferrer";
-
-                  const name =
-                    document.createElement("span");
-
-                  name.className = "report-date";
-                  name.textContent = doc.title;
-
-                  const action =
-                    document.createElement("span");
-
-                  action.className = "report-action";
-                  action.textContent = "📄 فتح الملف PDF";
-
-                  link.appendChild(name);
-                  link.appendChild(action);
-
-                  container.appendChild(link);
-
-                });
-
-                if (!container.children.length) {
-
-                  container.textContent =
-                    "لم يتم العثور على الملفات.";
-
-                }
-
-              })
-
-              .catch(() => {
-
-                container.textContent =
-                  "تعذر تحميل الملفات حاليًا، يرجى المحاولة لاحقًا.";
-
-              });
-
-          })();
-
-        </script>
 
       </div>
 
     </section>
 
   </div>
+
+
+  <!-- =====================================
+       ملفات المشروع ذات العلاقة
+  ====================================== -->
+
+  <script>
+
+    (function () {
+
+      const container =
+        document.getElementById("related-documents");
+
+      const documents = [
+
+        {
+          title: "قرار تخصيص أرض النورس بالدمام",
+          keyword: "قرار تخصيص أرض"
+        },
+
+        {
+          title: "رخصة البناء لجامع النورس بالدمام",
+          keyword: "رخصة البناء"
+        },
+
+        {
+          title: "خطاب موافقة الشؤون الإسلامية على المخطط",
+          keyword: "خطاب موافقة"
+        },
+
+        {
+          title: "خطاب الوزارة بالموافقة على تسمية الجامع (جامع أمهات المؤمنين)",
+          keyword: "474734092"
+        },
+
+        {
+          title: "المستكشف الجغرافي لأرض الجامع",
+          keyword: "المستكشف الجغرافي"
+        },
+
+        {
+          title: "القرار المساحي لأرض جامع النورس",
+          keyword: "القرار المساحي"
+        },
+
+        {
+          title: "صك أرض جامع النورس بالدمام",
+          keyword: "صك أرض"
+        },
+
+        {
+          title: "المخطط المعتمد من وزارة الشؤون الإسلامية",
+          keyword: "المخطط المعتمد"
+        }
+
+      ];
+
+
+      const apiUrl =
+        "https://api.github.com/repos/yaamur-get/bathNawras/contents/pdf";
+
+
+      fetch(apiUrl)
+
+        .then(response => {
+
+          if (!response.ok) {
+
+            throw new Error("Could not load PDFs");
+
+          }
+
+          return response.json();
+
+        })
+
+
+        .then(files => {
+
+          container.innerHTML = "";
+
+
+          documents.forEach(doc => {
+
+            const file = files.find(item =>
+
+              item.type === "file" &&
+
+              item.name
+                .toLowerCase()
+                .endsWith(".pdf") &&
+
+              item.name
+                .normalize("NFC")
+                .includes(
+                  doc.keyword.normalize("NFC")
+                )
+
+            );
+
+
+            if (!file) return;
+
+
+            const link =
+              document.createElement("a");
+
+
+            link.className = "report-card";
+            link.href = file.download_url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+
+            const name =
+              document.createElement("span");
+
+            name.className = "report-date";
+            name.textContent = doc.title;
+
+
+            const action =
+              document.createElement("span");
+
+            action.className = "report-action";
+            action.textContent = "📄 فتح الملف PDF";
+
+
+            link.appendChild(name);
+            link.appendChild(action);
+
+            container.appendChild(link);
+
+          });
+
+
+          if (!container.children.length) {
+
+            container.textContent =
+              "لم يتم العثور على الملفات.";
+
+          }
+
+        })
+
+
+        .catch(() => {
+
+          container.textContent =
+            "تعذر تحميل الملفات حاليًا، يرجى المحاولة لاحقًا.";
+
+        });
+
+    })();
+
+  </script>
+
+
+  <!-- =====================================
+       نظام معالجة البث المباشر تلقائيًا
+  ====================================== -->
+
+  <script>
+
+    (function () {
+
+      /* =================================
+
+         إعدادات البث المباشر
+
+         عند تغيير رابط يوتيوب مستقبلاً،
+         غيّر معرف الفيديو هنا فقط.
+
+      ================================= */
+
+      const VIDEO_ID = "Y1AoN2_72w4";
+
+      // true = تشغيل البث عند توفره
+      // false = عرض شاشة الصيانة دائمًا
+
+      const LIVE_ENABLED = true;
+
+
+      const maintenance =
+        document.getElementById("live-maintenance");
+
+      const playerLayer =
+        document.getElementById("live-player-layer");
+
+      const liveStatus =
+        document.getElementById("live-status");
+
+      const liveTitle =
+        document.getElementById("live-title");
+
+      const liveDescription =
+        document.getElementById("live-description");
+
+      const retryButton =
+        document.getElementById("live-retry");
+
+
+      let player = null;
+
+      let startupTimer = null;
+
+      let bufferingTimer = null;
+
+      let retryTimer = null;
+
+
+      function clearPlaybackTimers() {
+
+        clearTimeout(startupTimer);
+
+        clearTimeout(bufferingTimer);
+
+        startupTimer = null;
+
+        bufferingTimer = null;
+
+      }
+
+
+      function showMaintenance() {
+
+        clearPlaybackTimers();
+
+        maintenance.hidden = false;
+
+        liveStatus.textContent =
+          "البث غير متاح حاليًا";
+
+        liveTitle.textContent =
+          "البث المباشر تحت الصيانة";
+
+        liveDescription.textContent =
+          "نعمل على إعادة تشغيل البث المباشر للمشروع، وسيُستأنف البث قريبًا بإذن الله.";
+
+        retryButton.hidden = !LIVE_ENABLED;
+
+      }
+
+
+      function showLoading() {
+
+        maintenance.hidden = false;
+
+        playerLayer.hidden = false;
+
+        liveStatus.textContent =
+          "جاري التحقق من البث";
+
+        liveTitle.textContent =
+          "جاري تحميل البث المباشر";
+
+        liveDescription.textContent =
+          "يرجى الانتظار لحظات بينما يتم التحقق من توفر البث المباشر للمشروع.";
+
+        retryButton.hidden = true;
+
+      }
+
+
+      function showPlayer() {
+
+        clearPlaybackTimers();
+
+        clearTimeout(retryTimer);
+
+        retryTimer = null;
+
+        playerLayer.hidden = false;
+
+        maintenance.hidden = true;
+
+      }
+
+
+      function scheduleRetry() {
+
+        if (!LIVE_ENABLED) return;
+
+        clearTimeout(retryTimer);
+
+        retryTimer = setTimeout(function () {
+
+          if (document.hidden) {
+
+            scheduleRetry();
+
+            return;
+
+          }
+
+          if (player && typeof player.loadVideoById === "function") {
+
+            try {
+
+              player.mute();
+
+              player.loadVideoById(VIDEO_ID);
+
+              armStartupTimer();
+
+            } catch (error) {
+
+              showMaintenance();
+
+              scheduleRetry();
+
+            }
+
+          } else if (window.YT && window.YT.Player) {
+
+            startPlayer();
+
+          }
+
+        }, 60000);
+
+      }
+
+
+      function handleUnavailable() {
+
+        showMaintenance();
+
+        scheduleRetry();
+
+      }
+
+
+      function armStartupTimer() {
+
+        clearTimeout(startupTimer);
+
+        startupTimer = setTimeout(function () {
+
+          handleUnavailable();
+
+        }, 15000);
+
+      }
+
+
+      function startPlayer() {
+
+        if (!LIVE_ENABLED || !VIDEO_ID) {
+
+          showMaintenance();
+
+          return;
+
+        }
+
+
+        if (player || !window.YT || !window.YT.Player) {
+
+          return;
+
+        }
+
+
+        try {
+
+          player = new YT.Player("youtube-player", {
+
+            videoId: VIDEO_ID,
+
+            width: "100%",
+
+            height: "100%",
+
+            playerVars: {
+
+              autoplay: 1,
+
+              mute: 1,
+
+              playsinline: 1,
+
+              controls: 1,
+
+              rel: 0,
+
+              origin: window.location.origin
+
+            },
+
+
+            events: {
+
+              onReady: function (event) {
+
+                event.target.mute();
+
+                event.target.playVideo();
+
+                armStartupTimer();
+
+              },
+
+
+              onStateChange: function (event) {
+
+
+                // البث يعمل بشكل طبيعي
+
+                if (event.data === YT.PlayerState.PLAYING) {
+
+                  showPlayer();
+
+                  return;
+
+                }
+
+
+                // انتهى البث
+
+                if (event.data === YT.PlayerState.ENDED) {
+
+                  handleUnavailable();
+
+                  return;
+
+                }
+
+
+                // انقطاع الاتصال أو التحميل المستمر
+
+                if (event.data === YT.PlayerState.BUFFERING) {
+
+                  clearTimeout(bufferingTimer);
+
+                  bufferingTimer = setTimeout(function () {
+
+                    handleUnavailable();
+
+                  }, 20000);
+
+                  return;
+
+                }
+
+
+                // إيقاف الفيديو مؤقتًا
+
+                if (event.data === YT.PlayerState.PAUSED) {
+
+                  clearPlaybackTimers();
+
+                  if (maintenance.hidden) {
+
+                    clearTimeout(retryTimer);
+
+                  }
+
+                }
+
+              },
+
+
+              // الفيديو غير متاح أو محذوف أو خاص
+
+              onError: function () {
+
+                handleUnavailable();
+
+              },
+
+
+              // المتصفح منع التشغيل التلقائي
+
+              onAutoplayBlocked: function () {
+
+                showPlayer();
+
+              }
+
+            }
+
+          });
+
+
+        } catch (error) {
+
+          handleUnavailable();
+
+        }
+
+      }
+
+
+      // زر إعادة المحاولة
+
+      retryButton.addEventListener("click", function () {
+
+        clearTimeout(retryTimer);
+
+        clearPlaybackTimers();
+
+        showLoading();
+
+
+        if (player && typeof player.loadVideoById === "function") {
+
+          try {
+
+            player.mute();
+
+            player.loadVideoById(VIDEO_ID);
+
+            armStartupTimer();
+
+          } catch (error) {
+
+            window.location.reload();
+
+          }
+
+        } else {
+
+          window.location.reload();
+
+        }
+
+      });
+
+
+      // استئناف التحقق عند عودة الإنترنت
+
+      window.addEventListener("online", function () {
+
+        if (!maintenance.hidden && LIVE_ENABLED) {
+
+          retryButton.click();
+
+        }
+
+      });
+
+
+      // عند فقد الاتصال بالإنترنت
+
+      window.addEventListener("offline", function () {
+
+        handleUnavailable();
+
+      });
+
+
+      // التشغيل الأول
+
+      if (!LIVE_ENABLED || !VIDEO_ID) {
+
+        showMaintenance();
+
+        return;
+
+      }
+
+
+      showLoading();
+
+      armStartupTimer();
+
+
+      // تحميل مكتبة YouTube الرسمية
+
+      if (window.YT && window.YT.Player) {
+
+        startPlayer();
+
+      } else {
+
+        const previousCallback =
+          window.onYouTubeIframeAPIReady;
+
+
+        window.onYouTubeIframeAPIReady = function () {
+
+          if (typeof previousCallback === "function") {
+
+            previousCallback();
+
+          }
+
+          startPlayer();
+
+        };
+
+
+        const apiScript =
+          document.createElement("script");
+
+        apiScript.src =
+          "https://www.youtube.com/iframe_api";
+
+        apiScript.async = true;
+
+        apiScript.onerror = function () {
+
+          showMaintenance();
+
+        };
+
+        document.head.appendChild(apiScript);
+
+      }
+
+    })();
+
+  </script>
+
+
+  <!-- الكود الأساسي للمشروع -->
 
   <script src="script.js"></script>
 
