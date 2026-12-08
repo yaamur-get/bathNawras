@@ -16,7 +16,7 @@
       text-align: center;
       font-size: 16px;
       font-weight: 400;
-      color: #9a8350;
+      color: #08704c;
       font-family: "Cairo", sans-serif;
     }
 
@@ -526,7 +526,7 @@
 
             const link = document.createElement("a");
             link.className = "report-card";
-            link.href = file.download_url;
+            link.href = "pdf/" + encodeURIComponent(file.name);
             link.target = "_blank";
             link.rel = "noopener noreferrer";
 
