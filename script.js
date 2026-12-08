@@ -1,8 +1,13 @@
-// موعد انتهاء مشروع جامع أمهات المؤمنين: 15 يناير 2028 بتوقيت السعودية.
+// ------------------------------------
+// 1. العداد التنازلي - جامع أمهات المؤمنين
+// ------------------------------------
+
+// موعد انتهاء المشروع: 15 يناير 2028 بتوقيت السعودية
 const PROJECT_END_DATE = new Date("2028-01-15T00:00:00+03:00");
 
 function updateCountdown() {
   const remaining = Math.max(0, PROJECT_END_DATE.getTime() - Date.now());
+
   const values = {
     days: Math.floor(remaining / 86400000),
     hours: Math.floor((remaining / 3600000) % 24),
@@ -19,34 +24,78 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// --------------------
+// ------------------------------------
 // 2. نسبة الإنجاز
-// --------------------
+// ------------------------------------
+
 function setProgress(percent) {
   const fill = document.getElementById("gauge-fill");
   const text = document.getElementById("gauge-text");
+  if (!fill || !text) return;
 
-  // تأكد أن القيمة بين 0 و 100
   percent = Math.max(0, Math.min(percent, 100));
 
-  // استخدم طول المسار الفعلي لتجنب اختلاف الشكل عند تغيّر العرض
-  // getTotalLength() يعطي طول المسار بالوحدات المستخدمة في الـ SVG
-  if (!fill || !text) return;
   const circumference = fill.getTotalLength();
   const offset = circumference - (circumference * percent / 100);
 
-  // تحديث القوس والنص
   fill.style.strokeDasharray = `${circumference}`;
   fill.style.strokeDashoffset = offset;
   text.textContent = `${percent.toFixed(2)} %`;
 }
 
-// استدعاء لتحديث القوس بنسبة معينة (عدّل الرقم حسب الحاجة)
-setProgress(3); // نسبة الإنجاز الحالية: 1%
+// نسبة الإنجاز الحالية (عدّل الرقم فقط)
+setProgress(3);
 
-// --------------------
-// 3. Images carousel
-// --------------------
+// ------------------------------------
+// أداة مشتركة: قراءة قائمة ملفات من GitHub مع حفظها ساعة
+// (GitHub يسمح بـ 60 طلبًا في الساعة لكل شبكة)
+// ------------------------------------
+
+const GITHUB_CACHE_TIME = 60 * 60 * 1000; // ساعة
+
+function readCache(key) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    return saved && Array.isArray(saved.names) ? saved : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function writeCache(key, names) {
+  try {
+    localStorage.setItem(key, JSON.stringify({ time: Date.now(), names }));
+  } catch (e) {}
+}
+
+// ترجع قائمة أسماء الملفات: من الحفظ إن كان حديثًا، وإلا من GitHub،
+// وإن رفض GitHub ترجع آخر قائمة محفوظة (أو null إن لم توجد)
+function getGithubFileNames(apiUrl, cacheKey) {
+  const cached = readCache(cacheKey);
+
+  if (cached && Date.now() - cached.time < GITHUB_CACHE_TIME) {
+    return Promise.resolve(cached.names);
+  }
+
+  return fetch(apiUrl)
+    .then((res) => {
+      if (!res.ok) throw new Error("GitHub " + res.status);
+      return res.json();
+    })
+    .then((files) => {
+      const names = files
+        .filter((f) => f.type === "file")
+        .map((f) => f.name);
+      writeCache(cacheKey, names);
+      return names;
+    })
+    .catch(() => (cached ? cached.names : null));
+}
+
+// ------------------------------------
+// 3. الصور المتحركة - Images carousel
+// ------------------------------------
+
 function initCarousel(imageSources) {
   const section = document.querySelector('.images-carousel');
   if (!section) return;
@@ -68,7 +117,7 @@ function initCarousel(imageSources) {
 
       const img = document.createElement('img');
       img.src = src;
-      img.alt = `Project image ${idx + 1}`;
+      img.alt = `صورة المشروع ${idx + 1}`;
       img.loading = 'lazy';
       img.decoding = 'async';
 
@@ -257,34 +306,28 @@ function initCarousel(imageSources) {
   startAuto();
 }
 
-// صور المشروع: تُقرأ تلقائيًا من المجلد الرئيسي في GitHub (أي صورة jpg/png ترفعها هناك تظهر هنا)
-// إذا تعذر الاتصال بـ GitHub تُستخدم القائمة الاحتياطية تحت
+// صور المشروع: تُقرأ تلقائيًا من المجلد الرئيسي في GitHub
+// (أي صورة jpg / png / webp ترفعها هناك تظهر هنا خلال ساعة)
 const GALLERY_API = "https://api.github.com/repos/yaamur-get/bathNawras/contents/";
+const GALLERY_CACHE_KEY = "nawras-gallery-list";
 const GALLERY_FALLBACK = ["1in.jpg", "2in.jpg", "6in.jpg", "7in.jpg", "8in.jpg", "10.jpg", "12.jpg", "13.jpg"];
 
 (function loadGallery() {
   const isImage = (name) => /\.(jpe?g|png|webp)$/i.test(name);
+
   // ترتيب طبيعي للأرقام: 1in, 2, 2in, 3 ... 10, 12
   const byNumber = (x, y) => x.localeCompare(y, "en", { numeric: true });
 
-  fetch(GALLERY_API)
-    .then((res) => {
-      if (!res.ok) throw new Error("gallery");
-      return res.json();
-    })
-    .then((files) => {
-      const names = files
-        .filter((f) => f.type === "file" && isImage(f.name))
-        .map((f) => f.name)
-        .sort(byNumber);
-      initCarousel((names.length ? names : GALLERY_FALLBACK).map(encodeURI));
-    })
-    .catch(() => initCarousel(GALLERY_FALLBACK.map(encodeURI)));
+  getGithubFileNames(GALLERY_API, GALLERY_CACHE_KEY).then((names) => {
+    const images = (names || []).filter(isImage).sort(byNumber);
+    initCarousel((images.length ? images : GALLERY_FALLBACK).map(encodeURI));
+  });
 })();
 
-// --------------------
-// 4. Timeline current label
-// --------------------
+// ------------------------------------
+// 4. الخط الزمني - المرحلة الحالية
+// ------------------------------------
+
 (function initTimelineCurrentLabel() {
   const strips = document.querySelectorAll('.timeline-strip, .timeline-strip1');
   if (!strips.length) return;
