@@ -3,26 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
   <title>مشروع بناء جامع أمهات المؤمنين</title>
-  <p class="">رضي الله عنهنّ</p>
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="images/placeholder.css" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
 
   <style>
+    /* ===== عنوان فرعي تحت اسم الجامع ===== */
+    .banner-subtitle {
+      margin: -6px 0 0;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 400;
+      color: #9a8350;
+      font-family: "Cairo", sans-serif;
+    }
 
-    /* =====================================
-       التقارير والملفات ذات العلاقة
-    ===================================== */
-.banner-subtitle {
-  margin: 4px 0 0;
-  font-size: 14px;
-  font-weight: 400;
-  color: #9a8350;
-  font-family: "Cairo", sans-serif;
-}
+    /* ===== التقارير والملفات ذات العلاقة ===== */
     .project-documents {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -31,7 +29,6 @@
       align-items: stretch;
       font-family: "Cairo", sans-serif;
     }
-
     .project-documents-card {
       background: #ffffff;
       border: 1px solid #dbe8df;
@@ -41,21 +38,18 @@
       min-height: 220px;
       text-align: right;
     }
-
     .project-documents-heading {
       color: #08704c;
       font-size: 22px;
       font-weight: 700;
       margin: 0 0 12px;
     }
-
     .project-documents-description {
       color: #64748b;
       font-size: 14px;
       line-height: 1.9;
       margin: 0 0 22px;
     }
-
     .project-documents-empty {
       border: 1px dashed #bed8c8;
       border-radius: 14px;
@@ -69,38 +63,29 @@
       font-size: 14px;
       text-align: center;
     }
-
     .project-documents-list {
       display: grid;
       gap: 12px;
     }
-
     .project-documents-list:empty {
       display: none;
     }
-
     @media (max-width: 767px) {
       .project-documents {
         grid-template-columns: 1fr;
         gap: 16px;
         margin: 24px 0 36px;
       }
-
       .project-documents-card {
         min-height: 190px;
         padding: 22px 18px;
       }
-
       .project-documents-heading {
         font-size: 20px;
       }
     }
 
-
-    /* =====================================
-       نظام البث المباشر الجديد
-    ===================================== */
-
+    /* ===== نظام البث المباشر ===== */
     .yaamur-live-container {
       position: relative;
       isolation: isolate;
@@ -112,14 +97,12 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
       font-family: "Cairo", sans-serif;
     }
-
     .yaamur-player-layer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
     }
-
     .yaamur-player-layer iframe,
     #youtube-player {
       width: 100%;
@@ -127,14 +110,12 @@
       border: 0;
       display: block;
     }
-
     .yaamur-player-layer[hidden],
     .maintenance-screen[hidden] {
       display: none !important;
     }
 
     /* شاشة الصيانة */
-
     .maintenance-screen {
       position: absolute;
       inset: 0;
@@ -147,22 +128,10 @@
       box-sizing: border-box;
       padding: 24px;
       color: #ffffff;
-
       background:
-        radial-gradient(
-          circle at 1px 1px,
-          rgba(255, 255, 255, 0.09) 1px,
-          transparent 0
-        ) 0 0 / 22px 22px,
-
-        linear-gradient(
-          135deg,
-          #08704c 0%,
-          #005438 50%,
-          #003824 100%
-        );
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.09) 1px, transparent 0) 0 0 / 22px 22px,
+        linear-gradient(135deg, #08704c 0%, #005438 50%, #003824 100%);
     }
-
     .maintenance-logo {
       width: 180px;
       max-width: 35%;
@@ -171,7 +140,6 @@
       margin-bottom: 24px;
       filter: brightness(0) invert(1);
     }
-
     .maintenance-icon {
       width: 65px;
       height: 65px;
@@ -182,7 +150,6 @@
       color: #e6ca8d;
       margin-bottom: 20px;
     }
-
     .maintenance-status {
       display: inline-flex;
       align-items: center;
@@ -195,7 +162,6 @@
       font-size: 14px;
       font-weight: 700;
     }
-
     .maintenance-dot {
       width: 9px;
       height: 9px;
@@ -203,27 +169,23 @@
       border-radius: 50%;
       animation: maintenance-pulse 2s infinite;
     }
-
     .maintenance-title {
       color: #ffffff;
       font-size: clamp(20px, 3vw, 38px);
       font-weight: 700;
       margin: 18px 0 8px;
     }
-
     .maintenance-description {
       color: rgba(255, 255, 255, 0.85);
       font-size: clamp(13px, 1.6vw, 20px);
       line-height: 1.9;
       margin: 0;
     }
-
     .maintenance-footer {
       color: #e6ca8d;
       font-size: 13px;
       margin-top: 25px;
     }
-
     .maintenance-retry {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.4);
@@ -236,1440 +198,583 @@
       font-size: 14px;
       transition: background 0.2s;
     }
-
     .maintenance-retry:hover {
       background: rgba(255, 255, 255, 0.16);
     }
-
     @keyframes maintenance-pulse {
-      0%, 100% {
-        opacity: 1;
-        box-shadow: 0 0 0 0 rgba(230, 202, 141, 0.5);
-      }
-
-      50% {
-        opacity: 0.5;
-        box-shadow: 0 0 0 7px rgba(230, 202, 141, 0);
-      }
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(230, 202, 141, 0.5); }
+      50% { opacity: 0.5; box-shadow: 0 0 0 7px rgba(230, 202, 141, 0); }
     }
-
     @media (max-width: 600px) {
-
-      .yaamur-live-container {
-        min-height: 350px;
-      }
-
-      .maintenance-screen {
-        padding: 18px 12px;
-      }
-
-      .maintenance-logo {
-        width: 100px;
-        margin-bottom: 12px;
-      }
-
-      .maintenance-icon {
-        width: 35px;
-        height: 35px;
-        padding: 8px;
-        margin-bottom: 10px;
-      }
-
-      .maintenance-status {
-        font-size: 12px;
-        padding: 4px 12px;
-      }
-
-      .maintenance-title {
-        margin-top: 10px;
-      }
-
-      .maintenance-footer {
-        margin-top: 12px;
-      }
-
-      .maintenance-retry {
-        margin-top: 10px;
-        padding: 5px 15px;
-        font-size: 12px;
-      }
+      .yaamur-live-container { min-height: 350px; }
+      .maintenance-screen { padding: 18px 12px; }
+      .maintenance-logo { width: 100px; margin-bottom: 12px; }
+      .maintenance-icon { width: 35px; height: 35px; padding: 8px; margin-bottom: 10px; }
+      .maintenance-status { font-size: 12px; padding: 4px 12px; }
+      .maintenance-title { margin-top: 10px; }
+      .maintenance-footer { margin-top: 12px; }
+      .maintenance-retry { margin-top: 10px; padding: 5px 15px; font-size: 12px; }
     }
-
     @media (prefers-reduced-motion: reduce) {
-      .maintenance-dot {
-        animation: none;
-      }
+      .maintenance-dot { animation: none; }
     }
-
   </style>
-
 </head>
 
 <body>
-
   <div class="container">
 
-    <!-- =====================================
-         Banner
-    ====================================== -->
-
+    <!-- ===== Banner ===== -->
     <section class="banner">
 
       <div class="left-banner">
-
         <div>
-          <img
-            src="images/logo-topline.svg"
-            alt="شعار الجمعية"
-            class="banner-brand"
-          >
+          <img src="images/logo-topline.svg" alt="شعار الجمعية" class="banner-brand">
         </div>
 
         <div class="banner-location">
-
-          <a
-            href="https://maps.app.goo.gl/5SDWUx12CnwCbW4s5?g_st=com.google.maps.preview.copy"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              class="qrloc btn-cta"
-              src="./images/QRCODE.png"
-              alt="رمز موقع جامع أمهات المؤمنين"
-            >
+          <a href="https://maps.app.goo.gl/5SDWUx12CnwCbW4s5?g_st=com.google.maps.preview.copy" target="_blank" rel="noopener noreferrer">
+            <img class="qrloc btn-cta" src="./images/QRCODE.png" alt="رمز موقع جامع أمهات المؤمنين">
           </a>
-
-          <a
-            class="btn-cta"
-            href="https://maps.app.goo.gl/5SDWUx12CnwCbW4s5?g_st=com.google.maps.preview.copy"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="btn-cta" href="https://maps.app.goo.gl/5SDWUx12CnwCbW4s5?g_st=com.google.maps.preview.copy" target="_blank" rel="noopener noreferrer">
             موقع الجامع
           </a>
-
         </div>
-
       </div>
 
       <div class="banner-info">
-
         <div class="site-header">
-
           <div class="site-meta">
-
             <h1 class="banner-title">
               مشروع بناء جامع أمهات المؤمنين
             </h1>
-
+            <p class="banner-subtitle">رضي الله عنهنّ</p>
           </div>
-
         </div>
-
       </div>
-
 
       <!-- الشركاء -->
-
-      <div
-        class="banner-logos"
-        aria-label="الشركاء والداعمين"
-      >
-
+      <div class="banner-logos" aria-label="الشركاء والداعمين">
         <div class="banner-logo-item">
-
-          <span class="banner-logo-label">
-            المالك
-          </span>
-
-          <img
-            src="images/Ministry_of_islamic_affairs_in_saudi_arabia_Logo.svg"
-            alt="وزارة الشؤون الإسلامية"
-            class="banner-logo"
-          >
-
+          <span class="banner-logo-label">المالك</span>
+          <img src="images/Ministry_of_islamic_affairs_in_saudi_arabia_Logo.svg" alt="وزارة الشؤون الإسلامية" class="banner-logo">
         </div>
-
         <div class="banner-logo-item">
-
-          <span class="banner-logo-label">
-            إدارة المشروع
-          </span>
-
-          <img
-            src="images/logo-brand.svg"
-            alt="جمعية يعمر للعناية بالمساجد"
-            class="banner-logo"
-          >
-
+          <span class="banner-logo-label">إدارة المشروع</span>
+          <img src="images/logo-brand.svg" alt="جمعية يعمر للعناية بالمساجد" class="banner-logo">
         </div>
-
         <div class="banner-logo-item">
-
-          <span class="banner-logo-label">
-            المكتب الاستشاري
-          </span>
-
-          <img
-            src="images/mdarat.png"
-            alt="مكتب مدارة للاستشارات"
-            class="banner-logo"
-          >
-
+          <span class="banner-logo-label">المكتب الاستشاري</span>
+          <img src="images/mdarat.png" alt="مكتب مدارة للاستشارات" class="banner-logo">
         </div>
-
         <div class="banner-logo-item">
-
-          <span class="banner-logo-label">
-            المقاول
-          </span>
-
-          <img
-            src="images/yamas.png"
-            alt="شركة يماس العربية للمقاولات"
-            class="banner-logo"
-          >
-
+          <span class="banner-logo-label">المقاول</span>
+          <img src="images/yamas.png" alt="شركة يماس العربية للمقاولات" class="banner-logo">
         </div>
-
       </div>
 
-
       <!-- بيانات المشروع -->
-
-      <div
-        class="banner-stats"
-        aria-label="إحصاءات المشروع"
-      >
-
+      <div class="banner-stats" aria-label="إحصاءات المشروع">
         <div class="banner-stat">
           <div class="banner-number">5,911.23</div>
-
-          <div class="banner-label">
-            إجمالي مساحة المشروع م2
-          </div>
+          <div class="banner-label">إجمالي مساحة المشروع م2</div>
         </div>
-
         <div class="banner-stat">
           <div class="banner-number">700</div>
-
-          <div class="banner-label">
-            إجمالي عدد المصلين
-          </div>
+          <div class="banner-label">إجمالي عدد المصلين</div>
         </div>
-
         <!--
         <div class="banner-stat">
           <div class="banner-number">4</div>
-
-          <div class="banner-label">
-            عدد المحلات الوقفية
-          </div>
+          <div class="banner-label">عدد المحلات الوقفية</div>
         </div>
         -->
-
         <div class="banner-stat">
           <div class="banner-number">14 شهرًا</div>
-
-          <div class="banner-label">
-            مدة المشروع
-          </div>
+          <div class="banner-label">مدة المشروع</div>
         </div>
-
         <div class="banner-stat">
           <div class="banner-number">2026/11/15</div>
-
-          <div class="banner-label">
-            تاريخ بداية المشروع
-          </div>
+          <div class="banner-label">تاريخ بداية المشروع</div>
         </div>
-
         <div class="banner-stat">
           <div class="banner-number">2028/1/15</div>
-
-          <div class="banner-label">
-            تاريخ النهاية التعاقدية المتوقعة
-          </div>
+          <div class="banner-label">تاريخ النهاية التعاقدية المتوقعة</div>
         </div>
-
         <div class="banner-stat">
           <div class="banner-number">1%</div>
-
-          <div class="banner-label">
-            نسبة الإنجاز الحالية
-          </div>
+          <div class="banner-label">نسبة الإنجاز الحالية</div>
         </div>
-
       </div>
 
     </section>
 
-
-    <!-- =====================================
-         صور المشروع
-    ====================================== -->
-
-    <section
-      class="images images-carousel"
-      aria-label="صور المشروع"
-    >
-
+    <!-- ===== صور المشروع ===== -->
+    <section class="images images-carousel" aria-label="صور المشروع">
       <div class="carousel">
-
-        <button
-          class="carousel-btn prev"
-          type="button"
-          aria-label="السابق"
-        >
-          &rsaquo;
-        </button>
-
+        <button class="carousel-btn prev" type="button" aria-label="السابق">&rsaquo;</button>
         <div class="carousel-viewport">
-
           <div class="carousel-track">
             <!-- تضاف الصور بواسطة script.js -->
           </div>
-
         </div>
-
-        <button
-          class="carousel-btn next"
-          type="button"
-          aria-label="التالي"
-        >
-          &lsaquo;
-        </button>
-
+        <button class="carousel-btn next" type="button" aria-label="التالي">&lsaquo;</button>
       </div>
-
     </section>
 
-
-    <!-- =====================================
-         البث المباشر الجديد
-    ====================================== -->
-
+    <!-- ===== البث المباشر ===== -->
     <div class="media-section">
-
-      <div class="media-caption">
-        البث المباشر
-      </div>
-
+      <div class="media-caption">البث المباشر</div>
     </div>
-
 
     <div class="yaamur-live-container">
 
       <!-- مشغل YouTube -->
-
-      <div
-        class="yaamur-player-layer"
-        id="live-player-layer"
-      >
-
+      <div class="yaamur-player-layer" id="live-player-layer">
         <div id="youtube-player"></div>
-
       </div>
 
-
       <!-- الشاشة البديلة -->
+      <div id="live-maintenance" class="maintenance-screen" role="status" aria-live="polite">
 
-      <div
-        id="live-maintenance"
-        class="maintenance-screen"
-        role="status"
-        aria-live="polite"
-      >
+        <img src="images/logo-brand.svg" alt="جمعية يعمر للعناية بالمساجد" class="maintenance-logo" />
 
-        <img
-          src="images/logo-brand.svg"
-          alt="جمعية يعمر للعناية بالمساجد"
-          class="maintenance-logo"
-        />
-
-
-        <svg
-          class="maintenance-icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-
-          <rect
-            x="3"
-            y="3"
-            width="18"
-            height="14"
-            rx="2"
-          />
-
+        <svg class="maintenance-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="14" rx="2" />
           <path d="M8 21h8M12 17v4" />
-
           <path d="M9 7l6 6M15 7l-6 6" />
-
         </svg>
 
-
         <div class="maintenance-status">
-
           <span class="maintenance-dot"></span>
-
-          <span id="live-status">
-            جاري التحقق من البث
-          </span>
-
+          <span id="live-status">جاري التحقق من البث</span>
         </div>
 
+        <h2 class="maintenance-title" id="live-title">جاري تحميل البث المباشر</h2>
 
-        <h2
-          class="maintenance-title"
-          id="live-title"
-        >
-          جاري تحميل البث المباشر
-        </h2>
-
-
-        <p
-          class="maintenance-description"
-          id="live-description"
-        >
+        <p class="maintenance-description" id="live-description">
           يرجى الانتظار لحظات بينما يتم التحقق من توفر البث المباشر للمشروع.
         </p>
 
+        <a
+          class="maintenance-retry"
+          href="tel:920011240"
+          style="display: inline-flex; align-items: center; justify-content: center; direction: ltr; text-decoration: none; font-size: 20px; font-weight: 700; color: #ffffff; padding: 10px 25px; margin-top: 20px;"
+        >
+          ☎ 920011240
+        </a>
 
-       <a
-  class="maintenance-retry"
-  <a
-  class="maintenance-retry"
-  href="tel:920011240"
-  style="
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    direction: ltr;
-    text-decoration: none;
-    font-size: 20px;
-    font-weight: 700;
-    color: #ffffff;
-    padding: 10px 25px;
-    margin-top: 20px;
-  "
->
-  ☎ 920011240
-</a>
-
-
-
-        <div class="maintenance-footer">
-          جمعية يعمر للعناية بالمساجد
-        </div>
+        <div class="maintenance-footer">جمعية يعمر للعناية بالمساجد</div>
 
       </div>
-
     </div>
 
-
-    <!-- =====================================
-         نسبة الإنجاز والعداد
-    ====================================== -->
-
+    <!-- ===== نسبة الإنجاز والعداد ===== -->
     <section class="progress-section">
 
       <div class="progress-block progress-gauge">
-
-        <h3 class="progress-title">
-          نسبة الإنجاز
-        </h3>
-
+        <h3 class="progress-title">نسبة الإنجاز</h3>
         <div class="gauge">
-
           <svg viewBox="0 0 100 50">
-
-            <path
-              d="M10,50 A40,40 0 0,1 90,50"
-              class="gauge-bg"
-            />
-
-            <path
-              id="gauge-fill"
-              d="M10,50 A40,40 0 0,1 90,50"
-              class="gauge-fill"
-            />
-
-            <text
-              id="gauge-text"
-              x="50"
-              y="45"
-              text-anchor="middle"
-              class="gauge-text"
-            >
-              1.00 %
-            </text>
-
+            <path d="M10,50 A40,40 0 0,1 90,50" class="gauge-bg" />
+            <path id="gauge-fill" d="M10,50 A40,40 0 0,1 90,50" class="gauge-fill" />
+            <text id="gauge-text" x="50" y="45" text-anchor="middle" class="gauge-text">1.00 %</text>
           </svg>
-
         </div>
-
       </div>
-
 
       <div class="progress-block stage-info">
-
-        <h3 class="progress-title">
-          المرحلة الحالية
-        </h3>
-
-        <p class="stage-name">
-          أعمال العظم
-        </p>
-
+        <h3 class="progress-title">المرحلة الحالية</h3>
+        <p class="stage-name">أعمال العظم</p>
       </div>
 
-
       <div class="progress-block countdown-wrapper">
-
-        <h3 class="progress-title">
-          عدد الأيام المتبقية لإنهاء الجامع
-        </h3>
-
-        <div
-          class="countdown-container"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-
-          <div
-            class="countdown-item"
-            aria-label="الأيام"
-          >
-
-            <div
-              class="countdown-number"
-              id="days"
-            >
-              0
-            </div>
-
-            <div class="countdown-label">
-              أيام
-            </div>
-
+        <h3 class="progress-title">عدد الأيام المتبقية لإنهاء الجامع</h3>
+        <div class="countdown-container" aria-live="polite" aria-atomic="true">
+          <div class="countdown-item" aria-label="الأيام">
+            <div class="countdown-number" id="days">0</div>
+            <div class="countdown-label">أيام</div>
           </div>
-
-
           <span class="countdown-separator">:</span>
-
-
-          <div
-            class="countdown-item"
-            aria-label="الساعات"
-          >
-
-            <div
-              class="countdown-number"
-              id="hours"
-            >
-              0
-            </div>
-
-            <div class="countdown-label">
-              ساعات
-            </div>
-
+          <div class="countdown-item" aria-label="الساعات">
+            <div class="countdown-number" id="hours">0</div>
+            <div class="countdown-label">ساعات</div>
           </div>
-
-
           <span class="countdown-separator">:</span>
-
-
-          <div
-            class="countdown-item"
-            aria-label="الدقائق"
-          >
-
-            <div
-              class="countdown-number"
-              id="minutes"
-            >
-              0
-            </div>
-
-            <div class="countdown-label">
-              دقائق
-            </div>
-
+          <div class="countdown-item" aria-label="الدقائق">
+            <div class="countdown-number" id="minutes">0</div>
+            <div class="countdown-label">دقائق</div>
           </div>
-
-
           <span class="countdown-separator">:</span>
-
-
-          <div
-            class="countdown-item"
-            aria-label="الثواني"
-          >
-
-            <div
-              class="countdown-number"
-              id="seconds"
-            >
-              0
-            </div>
-
-            <div class="countdown-label">
-              ثواني
-            </div>
-
+          <div class="countdown-item" aria-label="الثواني">
+            <div class="countdown-number" id="seconds">0</div>
+            <div class="countdown-label">ثواني</div>
           </div>
-
         </div>
-
       </div>
 
     </section>
 
-
-    <!-- =====================================
-         البنود الرئيسية
-    ====================================== -->
-
+    <!-- ===== البنود الرئيسية ===== -->
     <div>البنود الرئيسية</div>
-
     <div class="timeline-container">
-
       <div class="timeline-strip">
-
         <div class="timeline-pill">
-
-          <div class="timeline-item completed">
-            <span>مراجعة المخططات</span>
-          </div>
-
-          <div class="timeline-item completed">
-            <span>مراجعة التصاميم</span>
-          </div>
-
-          <div class="timeline-item completed">
-            <span>طلب عروض السعر</span>
-          </div>
-
-          <div class="timeline-item completed">
-            <span>ترسية المشروع</span>
-          </div>
-
-          <div class="timeline-item completed">
-            <span>التعاقد مع المقاول</span>
-          </div>
-
-          <div class="timeline-item completed">
-            <span>التعاقد مع المكتب الهندسي</span>
-          </div>
-
-          <div class="timeline-item completed">
-            <span>إصدار التراخيص</span>
-          </div>
-
-          <div class="timeline-item current">
-            <span>أعمال العظم</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>أعمال التشطيب</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>أعمال التأثيث</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>أعمال الخدمات</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>الفحص والتسليم</span>
-          </div>
-
+          <div class="timeline-item completed"><span>مراجعة المخططات</span></div>
+          <div class="timeline-item completed"><span>مراجعة التصاميم</span></div>
+          <div class="timeline-item completed"><span>طلب عروض السعر</span></div>
+          <div class="timeline-item completed"><span>ترسية المشروع</span></div>
+          <div class="timeline-item completed"><span>التعاقد مع المقاول</span></div>
+          <div class="timeline-item completed"><span>التعاقد مع المكتب الهندسي</span></div>
+          <div class="timeline-item completed"><span>إصدار التراخيص</span></div>
+          <div class="timeline-item current"><span>أعمال العظم</span></div>
+          <div class="timeline-item pending"><span>أعمال التشطيب</span></div>
+          <div class="timeline-item pending"><span>أعمال التأثيث</span></div>
+          <div class="timeline-item pending"><span>أعمال الخدمات</span></div>
+          <div class="timeline-item pending"><span>الفحص والتسليم</span></div>
         </div>
-
       </div>
-
     </div>
 
-
-    <!-- =====================================
-         البنود الفرعية
-    ====================================== -->
-
+    <!-- ===== البنود الفرعية ===== -->
     <div>البنود الفرعية</div>
-
     <div class="timeline-container timeline-container-with-label">
-
       <div class="timeline-strip1">
-
         <div class="timeline-pill">
-
-          <div class="timeline-item current">
-            <span>أعمال الحفر</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>الخرسانة العادية</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>خرسانة القواعد</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>أعمال رقاب الأعمدة</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>أعمال الميدات</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>أعمال العزل</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>أعمال الردم</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>صبة نظافة الأرضية</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>أعمال الأعمدة</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>أعمال الجسور</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>أعمال الأسقف</span>
-          </div>
-
-          <div class="timeline-item pending">
-            <span>أعمال المباني</span>
-          </div>
-
+          <div class="timeline-item current"><span>أعمال الحفر</span></div>
+          <div class="timeline-item pending"><span>الخرسانة العادية</span></div>
+          <div class="timeline-item pending"><span>خرسانة القواعد</span></div>
+          <div class="timeline-item pending"><span>أعمال رقاب الأعمدة</span></div>
+          <div class="timeline-item pending"><span>أعمال الميدات</span></div>
+          <div class="timeline-item pending"><span>أعمال العزل</span></div>
+          <div class="timeline-item pending"><span>أعمال الردم</span></div>
+          <div class="timeline-item pending"><span>صبة نظافة الأرضية</span></div>
+          <div class="timeline-item pending"><span>أعمال الأعمدة</span></div>
+          <div class="timeline-item pending"><span>أعمال الجسور</span></div>
+          <div class="timeline-item pending"><span>أعمال الأسقف</span></div>
+          <div class="timeline-item pending"><span>أعمال المباني</span></div>
         </div>
-
       </div>
-
     </div>
 
+    <!-- ===== التقارير والملفات ذات العلاقة ===== -->
+    <section class="project-documents" aria-label="تقارير المشروع والملفات ذات العلاقة">
 
-    <!-- =====================================
-         التقارير والملفات ذات العلاقة
-    ====================================== -->
-
-    <section
-      class="project-documents"
-      aria-label="تقارير المشروع والملفات ذات العلاقة"
-    >
-
-
-      <!-- المربع الأول: تقارير التقدم -->
-
+      <!-- تقارير التقدم -->
       <div class="project-documents-card">
-
-        <h2 class="project-documents-heading">
-          تقارير التقدم
-        </h2>
-
+        <h2 class="project-documents-heading">تقارير التقدم</h2>
         <p class="project-documents-description">
-          التقارير الدورية التي تصدرها الجمعية
-          لمتابعة تقدم أعمال المشروع.
+          التقارير الدورية التي تصدرها الجمعية لمتابعة تقدم أعمال المشروع.
         </p>
-
-
-        <div
-          class="project-documents-list"
-          id="progress-reports"
-        >
-
-          <!-- تقرير نوفمبر 2026 -->
-
-          <a
-            class="report-card"
-            href="./pdf/report-2026-11.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-
-            <span class="report-date">
-              تقرير تقدم الأعمال - نوفمبر 2026
-            </span>
-
-            <span class="report-action">
-              📄 فتح التقرير PDF
-            </span>
-
+        <div class="project-documents-list" id="progress-reports">
+          <a class="report-card" href="./pdf/report-2026-11.pdf" target="_blank" rel="noopener noreferrer">
+            <span class="report-date">تقرير تقدم الأعمال - نوفمبر 2026</span>
+            <span class="report-action">📄 فتح التقرير PDF</span>
           </a>
-
         </div>
-
       </div>
 
-
-      <!-- المربع الثاني: ملفات ذات علاقة -->
-
+      <!-- ملفات ذات علاقة -->
       <div class="project-documents-card">
-
-        <h2 class="project-documents-heading">
-          ملفات ذات علاقة
-        </h2>
-
+        <h2 class="project-documents-heading">ملفات ذات علاقة</h2>
         <p class="project-documents-description">
-          المستندات والملفات المرتبطة
-          بمشروع بناء جامع أمهات المؤمنين.
+          المستندات والملفات المرتبطة بمشروع بناء جامع أمهات المؤمنين.
         </p>
-
-        <div
-          class="project-documents-list"
-          id="related-files"
-        >
-          <!-- روابط الملفات ذات العلاقة -->
-        </div>
-
-        <div
-          class="reports-grid"
-          id="related-documents"
-        >
+        <div class="project-documents-list" id="related-files"></div>
+        <div class="reports-grid" id="related-documents">
           <p>جاري تحميل الملفات...</p>
         </div>
-
       </div>
 
     </section>
 
   </div>
 
-
-  <!-- =====================================
-       ملفات المشروع ذات العلاقة
-  ====================================== -->
-
+  <!-- ===== ملفات المشروع ذات العلاقة ===== -->
   <script>
-
     (function () {
-
-      const container =
-        document.getElementById("related-documents");
+      const container = document.getElementById("related-documents");
 
       const documents = [
-
-        {
-          title: "قرار تخصيص أرض النورس بالدمام",
-          keyword: "قرار تخصيص أرض"
-        },
-
-        {
-          title: "رخصة البناء لجامع النورس بالدمام",
-          keyword: "رخصة البناء"
-        },
-
-        {
-          title: "خطاب موافقة الشؤون الإسلامية على المخطط",
-          keyword: "خطاب موافقة"
-        },
-
-        {
-          title: "خطاب الوزارة بالموافقة على تسمية الجامع (جامع أمهات المؤمنين)",
-          keyword: "474734092"
-        },
-
-        {
-          title: "المستكشف الجغرافي لأرض الجامع",
-          keyword: "المستكشف الجغرافي"
-        },
-
-        {
-          title: "القرار المساحي لأرض جامع النورس",
-          keyword: "القرار المساحي"
-        },
-
-        {
-          title: "صك أرض جامع النورس بالدمام",
-          keyword: "صك أرض"
-        },
-
-        {
-          title: "المخطط المعتمد من وزارة الشؤون الإسلامية",
-          keyword: "المخطط المعتمد"
-        }
-
+        { title: "قرار تخصيص أرض النورس بالدمام", keyword: "قرار تخصيص أرض" },
+        { title: "رخصة البناء لجامع النورس بالدمام", keyword: "رخصة البناء" },
+        { title: "خطاب موافقة الشؤون الإسلامية على المخطط", keyword: "خطاب موافقة" },
+        { title: "خطاب الوزارة بالموافقة على تسمية الجامع (جامع أمهات المؤمنين)", keyword: "474734092" },
+        { title: "المستكشف الجغرافي لأرض الجامع", keyword: "المستكشف الجغرافي" },
+        { title: "القرار المساحي لأرض جامع النورس", keyword: "القرار المساحي" },
+        { title: "صك أرض جامع النورس بالدمام", keyword: "صك أرض" },
+        { title: "المخطط المعتمد من وزارة الشؤون الإسلامية", keyword: "المخطط المعتمد" }
       ];
 
-
-      const apiUrl =
-        "https://api.github.com/repos/yaamur-get/bathNawras/contents/pdf";
-
+      const apiUrl = "https://api.github.com/repos/yaamur-get/bathNawras/contents/pdf";
 
       fetch(apiUrl)
-
         .then(response => {
-
-          if (!response.ok) {
-
-            throw new Error("Could not load PDFs");
-
-          }
-
+          if (!response.ok) throw new Error("Could not load PDFs");
           return response.json();
-
         })
-
-
         .then(files => {
-
           container.innerHTML = "";
 
-
           documents.forEach(doc => {
-
             const file = files.find(item =>
-
               item.type === "file" &&
-
-              item.name
-                .toLowerCase()
-                .endsWith(".pdf") &&
-
-              item.name
-                .normalize("NFC")
-                .includes(
-                  doc.keyword.normalize("NFC")
-                )
-
+              item.name.toLowerCase().endsWith(".pdf") &&
+              item.name.normalize("NFC").includes(doc.keyword.normalize("NFC"))
             );
-
-
             if (!file) return;
 
-
-            const link =
-              document.createElement("a");
-
-
+            const link = document.createElement("a");
             link.className = "report-card";
             link.href = file.download_url;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
 
-
-            const name =
-              document.createElement("span");
-
+            const name = document.createElement("span");
             name.className = "report-date";
             name.textContent = doc.title;
 
-
-            const action =
-              document.createElement("span");
-
+            const action = document.createElement("span");
             action.className = "report-action";
             action.textContent = "📄 فتح الملف PDF";
 
-
             link.appendChild(name);
             link.appendChild(action);
-
             container.appendChild(link);
-
           });
-
 
           if (!container.children.length) {
-
-            container.textContent =
-              "لم يتم العثور على الملفات.";
-
+            container.textContent = "لم يتم العثور على الملفات.";
           }
-
         })
-
-
         .catch(() => {
-
-          container.textContent =
-            "تعذر تحميل الملفات حاليًا، يرجى المحاولة لاحقًا.";
-
+          container.textContent = "تعذر تحميل الملفات حاليًا، يرجى المحاولة لاحقًا.";
         });
-
     })();
-
   </script>
 
-
-  <!-- =====================================
-       نظام معالجة البث المباشر تلقائيًا
-  ====================================== -->
-
+  <!-- ===== نظام البث المباشر التلقائي ===== -->
   <script>
-
     (function () {
 
-      /* =================================
-
-         إعدادات البث المباشر
-
-         عند تغيير رابط يوتيوب مستقبلاً،
-         غيّر معرف الفيديو هنا فقط.
-
-      ================================= */
-
+      // عند تغيير رابط يوتيوب مستقبلاً، غيّر معرف الفيديو هنا فقط
       const VIDEO_ID = "Y1AoN2_72w4";
 
-      // true = تشغيل البث عند توفره
-      // false = عرض شاشة الصيانة دائمًا
-
+      // true = تشغيل البث عند توفره | false = عرض شاشة الصيانة دائمًا
       const LIVE_ENABLED = true;
 
-
-      const maintenance =
-        document.getElementById("live-maintenance");
-
-      const playerLayer =
-        document.getElementById("live-player-layer");
-
-      const liveStatus =
-        document.getElementById("live-status");
-
-      const liveTitle =
-        document.getElementById("live-title");
-
-      const liveDescription =
-        document.getElementById("live-description");
-
-      const retryButton =
-        document.getElementById("live-retry");
-
+      const maintenance = document.getElementById("live-maintenance");
+      const playerLayer = document.getElementById("live-player-layer");
+      const liveStatus = document.getElementById("live-status");
+      const liveTitle = document.getElementById("live-title");
+      const liveDescription = document.getElementById("live-description");
+      const retryButton = document.getElementById("live-retry");
 
       let player = null;
-
       let startupTimer = null;
-
       let bufferingTimer = null;
-
       let retryTimer = null;
 
-
       function clearPlaybackTimers() {
-
         clearTimeout(startupTimer);
-
         clearTimeout(bufferingTimer);
-
         startupTimer = null;
-
         bufferingTimer = null;
-
       }
-
 
       function showMaintenance() {
-
         clearPlaybackTimers();
-
         maintenance.hidden = false;
-
-        liveStatus.textContent =
-          "البث غير متاح حاليًا";
-
-        liveTitle.textContent =
-          "البث المباشر تحت الصيانة";
-
-        liveDescription.textContent =
-          "نعمل على إعادة تشغيل البث المباشر للمشروع، وسيُستأنف البث قريبًا بإذن الله.";
-
-        retryButton.hidden = !LIVE_ENABLED;
-
+        liveStatus.textContent = "البث غير متاح حاليًا";
+        liveTitle.textContent = "البث المباشر تحت الصيانة";
+        liveDescription.textContent = "نعمل على إعادة تشغيل البث المباشر للمشروع، وسيُستأنف البث قريبًا بإذن الله.";
+        if (retryButton) retryButton.hidden = !LIVE_ENABLED;
       }
-
 
       function showLoading() {
-
         maintenance.hidden = false;
-
         playerLayer.hidden = false;
-
-        liveStatus.textContent =
-          "جاري التحقق من البث";
-
-        liveTitle.textContent =
-          "جاري تحميل البث المباشر";
-
-        liveDescription.textContent =
-          "يرجى الانتظار لحظات بينما يتم التحقق من توفر البث المباشر للمشروع.";
-
-        retryButton.hidden = true;
-
+        liveStatus.textContent = "جاري التحقق من البث";
+        liveTitle.textContent = "جاري تحميل البث المباشر";
+        liveDescription.textContent = "يرجى الانتظار لحظات بينما يتم التحقق من توفر البث المباشر للمشروع.";
+        if (retryButton) retryButton.hidden = true;
       }
-
 
       function showPlayer() {
-
         clearPlaybackTimers();
-
         clearTimeout(retryTimer);
-
         retryTimer = null;
-
         playerLayer.hidden = false;
-
         maintenance.hidden = true;
-
       }
-
 
       function scheduleRetry() {
-
         if (!LIVE_ENABLED) return;
-
         clearTimeout(retryTimer);
-
         retryTimer = setTimeout(function () {
-
           if (document.hidden) {
-
             scheduleRetry();
-
             return;
-
           }
-
           if (player && typeof player.loadVideoById === "function") {
-
             try {
-
               player.mute();
-
               player.loadVideoById(VIDEO_ID);
-
               armStartupTimer();
-
             } catch (error) {
-
               showMaintenance();
-
               scheduleRetry();
-
             }
-
           } else if (window.YT && window.YT.Player) {
-
             startPlayer();
-
           }
-
         }, 60000);
-
       }
-
 
       function handleUnavailable() {
-
         showMaintenance();
-
         scheduleRetry();
-
       }
-
 
       function armStartupTimer() {
-
         clearTimeout(startupTimer);
-
         startupTimer = setTimeout(function () {
-
           handleUnavailable();
-
         }, 15000);
-
       }
-
 
       function startPlayer() {
-
         if (!LIVE_ENABLED || !VIDEO_ID) {
-
           showMaintenance();
-
           return;
-
         }
-
-
-        if (player || !window.YT || !window.YT.Player) {
-
-          return;
-
-        }
-
+        if (player || !window.YT || !window.YT.Player) return;
 
         try {
-
           player = new YT.Player("youtube-player", {
-
             videoId: VIDEO_ID,
-
             width: "100%",
-
             height: "100%",
-
             playerVars: {
-
               autoplay: 1,
-
               mute: 1,
-
               playsinline: 1,
-
               controls: 1,
-
               rel: 0,
-
               origin: window.location.origin
-
             },
-
-
             events: {
-
               onReady: function (event) {
-
                 event.target.mute();
-
                 event.target.playVideo();
-
                 armStartupTimer();
-
               },
-
-
               onStateChange: function (event) {
-
-
                 // البث يعمل بشكل طبيعي
-
                 if (event.data === YT.PlayerState.PLAYING) {
-
                   showPlayer();
-
                   return;
-
                 }
-
-
                 // انتهى البث
-
                 if (event.data === YT.PlayerState.ENDED) {
-
                   handleUnavailable();
-
                   return;
-
                 }
-
-
                 // انقطاع الاتصال أو التحميل المستمر
-
                 if (event.data === YT.PlayerState.BUFFERING) {
-
                   clearTimeout(bufferingTimer);
-
                   bufferingTimer = setTimeout(function () {
-
                     handleUnavailable();
-
                   }, 20000);
-
                   return;
-
                 }
-
-
                 // إيقاف الفيديو مؤقتًا
-
                 if (event.data === YT.PlayerState.PAUSED) {
-
                   clearPlaybackTimers();
-
-                  if (maintenance.hidden) {
-
-                    clearTimeout(retryTimer);
-
-                  }
-
+                  if (maintenance.hidden) clearTimeout(retryTimer);
                 }
-
               },
-
-
               // الفيديو غير متاح أو محذوف أو خاص
-
               onError: function () {
-
                 handleUnavailable();
-
               },
-
-
               // المتصفح منع التشغيل التلقائي
-
               onAutoplayBlocked: function () {
-
                 showPlayer();
-
               }
-
             }
-
           });
-
-
         } catch (error) {
-
           handleUnavailable();
-
         }
-
       }
 
-
-      // زر إعادة المحاولة
-
-     function retryLiveStream() {
-
+      // إعادة محاولة تشغيل البث
+      function retryLiveStream() {
         clearTimeout(retryTimer);
-
         clearPlaybackTimers();
-
         showLoading();
 
-
         if (player && typeof player.loadVideoById === "function") {
-
           try {
-
             player.mute();
-
             player.loadVideoById(VIDEO_ID);
-
             armStartupTimer();
-
           } catch (error) {
-
             window.location.reload();
-
           }
-
         } else {
-
           window.location.reload();
-
         }
-
-      });
-
-
-      // استئناف التحقق عند عودة الإنترنت
-
-      window.addEventListener("online", function () {
-
-        if (!maintenance.hidden && LIVE_ENABLED) {
-
-          retryLiveStream();
-
-        }
-
-      });
-
-
-      // عند فقد الاتصال بالإنترنت
-
-      window.addEventListener("offline", function () {
-
-        handleUnavailable();
-
-      });
-
-
-      // التشغيل الأول
-
-      if (!LIVE_ENABLED || !VIDEO_ID) {
-
-        showMaintenance();
-
-        return;
-
       }
 
+      if (retryButton) {
+        retryButton.addEventListener("click", retryLiveStream);
+      }
+
+      // استئناف التحقق عند عودة الإنترنت
+      window.addEventListener("online", function () {
+        if (!maintenance.hidden && LIVE_ENABLED) retryLiveStream();
+      });
+
+      // عند فقد الاتصال بالإنترنت
+      window.addEventListener("offline", function () {
+        handleUnavailable();
+      });
+
+      // التشغيل الأول
+      if (!LIVE_ENABLED || !VIDEO_ID) {
+        showMaintenance();
+        return;
+      }
 
       showLoading();
-
       armStartupTimer();
 
-
       // تحميل مكتبة YouTube الرسمية
-
       if (window.YT && window.YT.Player) {
-
         startPlayer();
-
       } else {
-
-        const previousCallback =
-          window.onYouTubeIframeAPIReady;
-
+        const previousCallback = window.onYouTubeIframeAPIReady;
 
         window.onYouTubeIframeAPIReady = function () {
-
-          if (typeof previousCallback === "function") {
-
-            previousCallback();
-
-          }
-
+          if (typeof previousCallback === "function") previousCallback();
           startPlayer();
-
         };
 
-
-        const apiScript =
-          document.createElement("script");
-
-        apiScript.src =
-          "https://www.youtube.com/iframe_api";
-
+        const apiScript = document.createElement("script");
+        apiScript.src = "https://www.youtube.com/iframe_api";
         apiScript.async = true;
-
         apiScript.onerror = function () {
-
           showMaintenance();
-
         };
-
         document.head.appendChild(apiScript);
-
       }
 
     })();
-
   </script>
 
-
   <!-- الكود الأساسي للمشروع -->
-
   <script src="script.js"></script>
 
 </body>
