@@ -335,7 +335,7 @@
       </div>
 
       <!-- الشاشة البديلة -->
-      <div id="live-maintenance" class="maintenance-screen" role="status" aria-live="polite">
+      <div id="live-maintenance" class="maintenance-screen" role="status" aria-live="polite" hidden>
 
         <img src="images/logo-brand.svg" alt="جمعية يعمر للعناية بالمساجد" class="maintenance-logo" />
 
@@ -559,7 +559,8 @@
       }
 
       function showLoading() {
-        maintenance.hidden = false;
+        // لا نعرض شاشة التحميل: يظهر المشغل مباشرة، وشاشة الصيانة فقط عند تعذر البث
+        maintenance.hidden = true;
         playerLayer.hidden = false;
         liveStatus.textContent = "جاري التحقق من البث";
         liveTitle.textContent = "جاري تحميل البث المباشر";
